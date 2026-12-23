@@ -9,7 +9,7 @@ mkdir -p "$OUT/friends" "$OUT/loops" "$OUT/talk"
 
 # key | Hebrew folder | still file
 STILLS="gimi|גימי|דמות-ננו-בננה.png
-ilush|אילוש|דמות-v3-gpt.png
+ilush|אילוש|דמות-v4.png
 yoad|יועד|דמות-ננו-בננה.png
 atia|עטיה|דמות-v4.png
 hershtik|הרשטיק|דמות-ננו-בננה.png

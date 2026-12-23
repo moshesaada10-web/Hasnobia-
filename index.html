@@ -86,6 +86,8 @@ body::before{content:"";position:fixed;inset:0;z-index:var(--z-grain);pointer-ev
 .stamp-c .s-word{font-family:var(--f-head);font-weight:900;font-size:16px;line-height:1.05}
 @media (prefers-reduced-motion:no-preference){
   .stamp.thunk{animation:thunk .34s var(--e-out) .5s both}
+  .stamp.thunk::after{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(164,66,50,.22),rgba(164,66,50,.08) 60%,transparent 72%);animation:inkSoak .5s ease-out .78s both;pointer-events:none}
+  @keyframes inkSoak{from{opacity:1;transform:scale(.96)}to{opacity:0;transform:scale(1.04)}}
   @keyframes thunk{0%{opacity:0;transform:rotate(-3deg) scale(1.14)}65%{opacity:1;transform:rotate(-10deg) scale(.985)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
 }
 
@@ -313,14 +315,15 @@ body::before{content:"";position:fixed;inset:0;z-index:var(--z-grain);pointer-ev
 .lg.covered .lg-ic,.lg.mine .lg-ic{color:var(--olive)}
 .chk{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:no-preference){
-  .lg.just{animation:wash .7s ease-out}
-  @keyframes wash{from{background:rgba(70,89,67,.16)}}
+  .lg{position:relative}
+  .lg.just::after{content:"";position:absolute;inset:0 -8px;background:rgba(70,89,67,.13);pointer-events:none;animation:wash .5s .1s ease-out both}
+  @keyframes wash{from{opacity:1}to{opacity:0}}
   .lg-st.stamp-in{animation:stampIn .34s cubic-bezier(.2,1.4,.4,1) both}
-  @keyframes stampIn{from{opacity:0;transform:scale(1.5) rotate(-8deg)}}
+  @keyframes stampIn{from{opacity:0;transform:scale(1.22) rotate(-6deg)}}
   .lg.just .chk path,.rv.just .rv-mark path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .22s .12s ease-out forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
-  .lg.just .lg-ic{animation:icoPop .4s var(--e-out)}
-  @keyframes icoPop{40%{transform:rotate(-8deg) scale(1.12)}}
+  .lg.just .lg-ic{animation:icoSettle .26s .3s var(--e-out) both}
+  @keyframes icoSettle{0%{transform:rotate(-3deg)}60%{transform:rotate(1deg)}100%{transform:rotate(var(--r,0deg))}}
 }
 /* RSVP mark */
 .rv-mark{position:absolute;top:6px;inset-inline-start:7px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
@@ -358,15 +361,43 @@ body::before{content:"";position:fixed;inset:0;z-index:var(--z-grain);pointer-ev
 .tx-row.in .amt{color:var(--olive)}
 .tx-row.out,.tx-row.in{font-weight:600}
 .tx-sep{font-size:12.5px;color:var(--mute);padding:8px 0 2px;font-weight:700}
-/* embers over the painted fire */
-.embers{position:absolute;left:42%;width:16%;bottom:15%;height:24%;pointer-events:none;z-index:1}
-.embers i{position:absolute;bottom:0;width:3px;height:3px;border-radius:50%;background:#f2a35c;box-shadow:0 0 4px 1px rgba(242,140,70,.55);opacity:0}
-.embers i:nth-child(1){left:20%}.embers i:nth-child(2){left:42%}.embers i:nth-child(3){left:58%}.embers i:nth-child(4){left:74%}.embers i:nth-child(5){left:34%}
+/* embers + smoke over the painted fire */
+.embers{position:absolute;left:42%;width:16%;bottom:15%;height:30%;pointer-events:none;z-index:1}
+.embers i{position:absolute;bottom:0;left:var(--x);width:3px;height:3px;border-radius:50%;background:#f2a35c;box-shadow:0 0 4px 1px rgba(242,140,70,.5);opacity:0}
+.embers i:nth-child(1){--x:22%;--dx:-5px;--dy:-34px;--d:2.6s;--w:0s}
+.embers i:nth-child(2){--x:44%;--dx:8px;--dy:-50px;--d:3.6s;--w:.7s}
+.embers i:nth-child(3){--x:60%;--dx:2px;--dy:-30px;--d:2.4s;--w:1.5s}
+.embers i:nth-child(4){--x:74%;--dx:9px;--dy:-44px;--d:4.2s;--w:2.1s}
+.embers i:nth-child(5){--x:35%;--dx:-3px;--dy:-52px;--d:3.1s;--w:2.9s}
+.embers i:nth-child(6){--x:52%;--dx:6px;--dy:-38px;--d:3.8s;--w:3.6s;width:2px;height:2px}
+.smoke{position:absolute;left:46%;width:8%;bottom:26%;aspect-ratio:60/140;background:url(media/art/smoke.png) center/contain no-repeat;pointer-events:none;z-index:1;opacity:0}
 @media (prefers-reduced-motion:no-preference){
-  .embers i{animation:ember 2.8s ease-out infinite}
-  .embers i:nth-child(2){animation-delay:.6s;animation-duration:3.2s}.embers i:nth-child(3){animation-delay:1.3s}.embers i:nth-child(4){animation-delay:1.9s;animation-duration:2.4s}.embers i:nth-child(5){animation-delay:2.3s;animation-duration:3.4s}
-  @keyframes ember{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:.95}70%{opacity:.5}100%{opacity:0;transform:translate(6px,-46px) scale(.4)}}
+  .embers i{animation:ember var(--d) linear var(--w) infinite}
+  @keyframes ember{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:.95}65%{opacity:.45}85%{opacity:0}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.35)}}
+  .smoke{animation:smoke 6.5s linear infinite}
+  @keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(1)}35%{opacity:.5}100%{opacity:0;transform:translate(8px,-24px) scale(1.12)}}
 }
+/* numbers that changed slide in (once, only on change) */
+.tk{display:inline-block;font-variant-numeric:tabular-nums}
+#timerTxt{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .tk.chg,#timerTxt.chg{animation:tick .2s var(--e-out)}
+  @keyframes tick{from{opacity:0;transform:translateY(4px)}}
+}
+/* paper lifts once when it arrives */
+@media (prefers-reduced-motion:no-preference){
+  .pre{opacity:0;transform:translateY(6px) rotate(.4deg)}
+  .pre.in{opacity:1;transform:none;transition:opacity .3s ease,transform .32s var(--e-out);transition-delay:calc(var(--i,0)*25ms)}
+  .ph-card.pre.in{transform:rotate(var(--pr,0deg))}
+}
+.ph-card:nth-child(2){--pr:-1.6deg}.ph-card:nth-child(3){--pr:1.3deg}
+/* friend tap: a lifted photograph */
+.fr .fr-media{transform-origin:50% 100%}
+.fr:active .fr-media{transform:scale(.98);transition-duration:.08s}
+/* rabbi card closes the cast on the picker */
+.rav-card .id-pic{outline:1.5px solid var(--clay);outline-offset:3px}
+.rav-card .id-name{color:var(--clay)}
+.rav-v .sh-media video{aspect-ratio:auto;max-height:70svh;object-fit:contain;background:#000}
 /* first-load choreography (only once per visit) */
 @media (prefers-reduced-motion:no-preference){
   .page.enter .mast-rule{transform-origin:right;animation:rule .6s var(--e-out) both}
@@ -376,9 +407,6 @@ body::before{content:"";position:fixed;inset:0;z-index:var(--z-grain);pointer-ev
   .page.enter .mast-tag,.page.enter .dateline{animation:fadeUp .5s var(--e-out) .22s both}
   .page.enter .rsvp,.page.enter .plate{animation:fadeUp .5s var(--e-out) .32s both}
   @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
-  @supports (animation-timeline:view()){
-    .cast li,.ph-card,.sec-h{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-  }
 }
 
 /* rabbi */
@@ -477,8 +505,8 @@ body::before{content:"";position:fixed;inset:0;z-index:var(--z-grain);pointer-ev
       <button class="id-card" style="--i:9" onclick="pickIdentity('מנצור',this)"><span class="id-pic"><img src="media/friends/mantzur.webp" alt="" decoding="async" loading="lazy"></span><span class="id-name">מנצור</span></button>
       <button class="id-card" style="--i:10" onclick="pickIdentity('פינטו',this)"><span class="id-pic"><img src="media/friends/pinto.webp" alt="" decoding="async" loading="lazy"></span><span class="id-name">פינטו</span></button>
       <button class="id-card" style="--i:11" onclick="pickIdentity('עטיה',this)"><span class="id-pic"><img src="media/friends/atia.webp" alt="" decoding="async" loading="lazy"></span><span class="id-name">עטיה</span></button>
-      </div>
-    <div class="id-rav">ואם אתה לא אחד מהם: <button class="rav-btn" onclick="showRav()">הרב אבינועם</button></div>
+  <button class="id-card rav-card" style="--i:12" onclick="showRav()"><span class="id-pic"><img src="media/friends/rav.webp" alt="" loading="lazy" decoding="async"></span><span class="id-name">הרב אבינועם</span></button>
+    </div>
   </div>
 </div>
 
@@ -599,7 +627,26 @@ let state={eventDate:null,attendance:{},items:{}};
 let myName=null, editingDate=false, syncStatus='connecting', firstLoad=true;
 let quoteIdx=Math.floor(Math.random()*QUOTES.length);
 let _justItem=null, _pendingRsvp=undefined, _stampDone=false, _justRsvp=null, _entered=false;
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}};
+const _prev={};
+function tk(key,val,html){const ch=_prev[key]!==undefined&&_prev[key]!==val;_prev[key]=val;return`<span class="tk${ch?' chg':''}">${html??val}</span>`;}
+let _snd=false;try{_snd=localStorage.getItem('hasnobia-sound')==='1'}catch(e){}
+let _ac=null;
+function sfx(kind){
+  if(!_snd)return;
+  try{
+    _ac=_ac||new (window.AudioContext||window.webkitAudioContext)();
+    const ac=_ac,t=ac.currentTime,len=kind==='rustle'?.14:.06;
+    const buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,kind==='rustle'?1.5:4);
+    const src=ac.createBufferSource();src.buffer=buf;
+    const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=kind==='rustle'?2600:4200;f.Q.value=kind==='rustle'?.7:2.5;
+    const g=ac.createGain();g.gain.setValueAtTime(kind==='rustle'?.18:.28,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    src.connect(f);f.connect(g);g.connect(ac.destination);src.start(t);
+  }catch(e){}
+}
+window.toggleSound=()=>{_snd=!_snd;try{localStorage.setItem('hasnobia-sound',_snd?'1':'0')}catch(e){};if(_snd)sfx('tick');const b=document.getElementById('sndBtn');if(b){b.setAttribute('aria-pressed',_snd);b.innerHTML=sndLabel();}};
+const sndLabel=()=>`<i class="ph ph-speaker-${_snd?'high':'slash'}"></i>${_snd?'צלילים פועלים':'צלילים כבויים'}`;
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(10)}catch(e){};sfx('tick')};
 
 /* ── FIREBASE (gated behind anonymous auth) ── */
 let _syncStarted=false;
@@ -662,8 +709,20 @@ if(!DEMO)signInAnonymously(auth).catch(e=>{
 function loadIdentity(){try{myName=localStorage.getItem(IKEY)}catch(e){}}
 function saveIdentity(n){myName=n;try{localStorage.setItem(IKEY,n)}catch(e){}}
 window.changeIdentity=()=>{myName=null;try{localStorage.removeItem(IKEY)}catch(e){};render();window.scrollTo(0,0)};
+const RAV_VIDEO=null; // set to 'media/rav-slaps.mp4' once the clip is in media/
 window.showRav = function() {
-  // Easter egg — show the rabbi, don't log in
+  // Easter egg: the rabbi is not a member. Show him, then return to the picker.
+  if(RAV_VIDEO){
+    const bd=document.createElement('div');bd.className='sheet-bd rav-v';bd.id='sheet';
+    bd.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="הרב אבינועם"><button class="sh-close" onclick="closeFriend()" aria-label="סגור"><i class="ph ph-x"></i></button><div class="sh-media"><video id="shVid" src="${RAV_VIDEO}" poster="media/friends/rav.webp" playsinline preload="auto"></video></div><div class="sh-name">הרב אבינועם</div></div>`;
+    bd.addEventListener('click',e=>{if(e.target===bd)closeFriend();});
+    document.body.appendChild(bd);document.documentElement.style.overflow='hidden';sfx('rustle');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>bd.classList.add('in')));
+    const v=bd.querySelector('video');v.addEventListener('ended',()=>closeFriend());
+    v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
+    bd.querySelector('.sh-close').focus({preventScroll:true});
+    return;
+  }
   const modal = document.createElement('div');
   modal.className = 'rav-modal';
   modal.innerHTML = `
@@ -897,7 +956,7 @@ function renderBill(){
   if(N===0) s2=`<div class="bill-empty">אף אחד עוד לא סימן ״בא״, אז אין בין מי לחלק. מי שמסמן ״בא״ נכנס לחלוקה.</div>`;
   else{
     const exact=total%N===0;
-    s2=`<div class="split"><div class="split-eq"><span class="n"><bdi>₪${fmtAg(total)}</bdi></span><span class="op">÷</span><span class="n">${N}</span><span class="op">=</span><span class="n res"><bdi>₪${exact?fmtAg(total/N):share.toFixed(2)}</bdi></span></div>
+    s2=`<div class="split"><div class="split-eq"><span class="n"><bdi>₪${fmtAg(total)}</bdi></span><span class="op">÷</span><span class="n">${N}</span><span class="op">=</span><span class="n res"><bdi>${tk('share',total+'/'+N,'₪'+(exact?fmtAg(total/N):share.toFixed(2)))}</bdi></span></div>
       <div class="split-l">סך כל ההוצאות, לחלק ל־${N} שסימנו ״בא״, יוצא לכל אחד.</div>
       <div class="split-who">${yesPeople.map(n=>`<span class="${n===myName?'me':''}">${esc(n)}</span>`).join('')}</div>
       <div class="split-note">מי שסימן ״אולי״ או ״מבריז״ לא משתתף בחלוקה. אם הוא הביא משהו, מחזירים לו את מה ששילם.</div></div>`;
@@ -919,7 +978,7 @@ function renderBill(){
   return `<section class="sec" id="bill">
     ${head}
     <ol class="steps">
-      <li class="step"><h3><span class="sn">1</span>מי שילם על מה</h3><p class="step-s">כל אחד רושם ליד מה שהביא כמה זה עלה לו.</p>${s1}<div class="bill-sum"><span>סך הכול</span><b><bdi>₪${fmtAg(total)}</bdi></b></div></li>
+      <li class="step"><h3><span class="sn">1</span>מי שילם על מה</h3><p class="step-s">כל אחד רושם ליד מה שהביא כמה זה עלה לו.</p>${s1}<div class="bill-sum"><span>סך הכול</span><b><bdi>${tk('tot',total,'₪'+fmtAg(total))}</bdi></b></div></li>
       <li class="step"><h3><span class="sn">2</span>איך מתחלקים</h3>${s2}</li>
       ${N?`<li class="step"><h3><span class="sn">3</span>מי מעביר למי</h3><div class="tx">${s3}</div></li>`:''}
     </ol>
@@ -1018,7 +1077,7 @@ function renderDateline(){
 
 function renderPlate(){
   return`<figure class="plate">
-    <div class="plate-img"><span class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><img src="${IMG_ART}" alt="ציור גואש: מעגל של שלושה עשר כיסאות סביב מדורה בין דיונות, בשעת דמדומים" width="1376" height="768" fetchpriority="high"></div>
+    <div class="plate-img"><span class="smoke" aria-hidden="true"></span><span class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><img src="${IMG_ART}" alt="ציור גואש: מעגל של שלושה עשר כיסאות סביב מדורה בין דיונות, בשעת דמדומים" width="1376" height="768" fetchpriority="high"></div>
     <figcaption><span>שנים עשר כיסאות, ועוד אחד לרב.</span><span class="pen">שומרים מקום</span></figcaption>
   </figure>`;
 }
@@ -1113,12 +1172,12 @@ function renderCast(){
   const items=MEMBERS.map((name,ix)=>{
     const f=FRIENDS[name]||{};const st=state.attendance?.[name];const still=stillOf(name);
     const pic=still?`<img src="${still}" alt="" loading="lazy" decoding="async">`:`<span class="fr-mono"><span>${esc(name.charAt(0))}</span></span>`;
-    return`<li style="--i:${ix}"><button class="fr ${st?'st-'+st:''} ${name===myName?'me':''}" onclick="openFriend('${sq(name)}')" aria-label="${esc(name)}, ${st?LBL[st]:'עוד לא ענה'}">
+    return`<li style="--i:${ix}" data-rv="c${ix}"><button class="fr ${st?'st-'+st:''} ${name===myName?'me':''}" onclick="openFriend('${sq(name)}')" aria-label="${esc(name)}, ${st?LBL[st]:'עוד לא ענה'}">
       <span class="fr-media"><span class="pic" data-k="${f.k||''}">${pic}</span>${f.talk?'<span class="fr-talk" aria-hidden="true"><i class="ph-fill ph-speaker-high"></i></span>':''}</span>
       <span class="fr-name">${esc(name)}</span><span class="fr-st">${st?LBL[st]:'עוד לא ענה'}</span>
     </button></li>`;
   }).join('');
-  const line=yes+maybe+no===0?'עוד אף אחד לא ענה.':`<b>${yes}</b> באים, <b>${maybe}</b> אולי, <b>${no}</b> מבריזים${silent?`, ו־${silent} שותקים`:''}.`;
+  const line=yes+maybe+no===0?'עוד אף אחד לא ענה.':`<b>${tk('y',yes)}</b> באים, <b>${tk('m',maybe)}</b> אולי, <b>${tk('n',no)}</b> מבריזים${silent?`, ו־${tk('s',silent)} שותקים`:''}.`;
   return`<section class="sec" id="cast"><h2 class="sec-h">החבר׳ה</h2><p class="sec-s">${line}</p><ul class="cast">${items}</ul></section>`;
 }
 
@@ -1163,14 +1222,15 @@ function renderItems(){
 function renderMemories(){
   return`<section class="sec"><h2 class="sec-h">מהאלבום</h2>
     <div class="album">
-      <figure class="ph-card big"><span class="tape r"></span><span class="tape l"></span><img src="${IMG_BONFIRE}" alt="החבר׳ה יושבים סביב המדורה בלילה" loading="lazy"><figcaption>כולם סביב האש. כמעט כולם.</figcaption></figure>
-      <figure class="ph-card"><span class="tape r"></span><img src="${IMG_YARD}" alt="החצר" loading="lazy"><figcaption>החצר שלנו</figcaption></figure>
-      <figure class="ph-card"><span class="tape l"></span><img src="${IMG_SCHOOL}" alt="הישיבה" loading="lazy"><figcaption>המקום שבו הכול התחיל</figcaption></figure>
+      <figure class="ph-card big" data-rv="a0"><span class="tape r"></span><span class="tape l"></span><img src="${IMG_BONFIRE}" alt="החבר׳ה יושבים סביב המדורה בלילה" loading="lazy"><figcaption>כולם סביב האש. כמעט כולם.</figcaption></figure>
+      <figure class="ph-card" data-rv="a1"><span class="tape r"></span><img src="${IMG_YARD}" alt="החצר" loading="lazy"><figcaption>החצר שלנו</figcaption></figure>
+      <figure class="ph-card" data-rv="a2"><span class="tape l"></span><img src="${IMG_SCHOOL}" alt="הישיבה" loading="lazy"><figcaption>המקום שבו הכול התחיל</figcaption></figure>
     </div>
     <div class="torn" aria-hidden="true"></div>
   </section>`;
 }
 
+const ravCard=`<button class="id-card rav-card" style="--i:12" onclick="showRav()"><span class="id-pic"><img src="media/friends/rav.webp" alt="" loading="lazy" decoding="async"></span><span class="id-name">הרב אבינועם</span></button>`;
 const idCard=(n,i)=>{const s=stillOf(n);return`<button class="id-card" style="--i:${i}" onclick="pickIdentity('${sq(n)}',this)"><span class="id-pic">${s?`<img src="${s}" alt="" decoding="async" ${i>5?'loading="lazy"':''}>`:`<span class="fr-mono"><span>${esc(n.charAt(0))}</span></span>`}</span><span class="id-name">${esc(n)}</span></button>`;};
 function renderIdPicker(){
   return`<div class="id-ov" id="idOverlay">
@@ -1178,8 +1238,7 @@ function renderIdPicker(){
     <div class="mast-rule"></div>
     <div class="id-head"><div class="id-logo">הסנוביה</div><div class="id-q">מי אתה?</div></div>
     <p class="id-sub">בוחרים פעם אחת, הטלפון זוכר.</p>
-    <div class="id-grid">${MEMBERS.map(idCard).join('')}</div>
-    <div class="id-rav">ואם אתה לא אחד מהם: <button class="rav-btn" onclick="showRav()">הרב אבינועם</button></div>
+    <div class="id-grid">${MEMBERS.map(idCard).join('')}${ravCard}</div>
   </div>`;
 }
 
@@ -1191,14 +1250,23 @@ const _loopObs='IntersectionObserver' in window?new IntersectionObserver(es=>{
   syncLoops();
 },{threshold:[0,.5,1]}):null;
 function syncLoops(){
+  const now=Date.now();
   const all=Object.values(_loops).filter(v=>v.isConnected&&!v._dead);
-  let playing=0;
+  let playing=all.filter(v=>!v.paused&&v._vis&&!document.hidden).length;
   all.forEach(v=>{
-    if(v._vis&&playing<MAX_PLAYING&&!document.hidden){
+    if(!v._vis||document.hidden){ if(!v.paused)v.pause(); return; }
+    if(v.paused&&playing<MAX_PLAYING&&(v._next||0)<=now){
       if(!v.src)v.src=v.dataset.src;
       playing++;const p=v.play();if(p&&p.catch)p.catch(()=>{});
-    }else if(!v.paused)v.pause();
+    }
   });
+}
+setInterval(syncLoops,900);
+const _seen=new Set();
+const _rvObs='IntersectionObserver' in window&&!REDUCED?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');_seen.add(e.target.dataset.rv);_rvObs.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function mountReveals(){
+  if(!_rvObs)return;
+  document.querySelectorAll('[data-rv]').forEach(el=>{if(_seen.has(el.dataset.rv))return;el.classList.add('pre');_rvObs.observe(el);});
 }
 function mountLoops(){
   if(REDUCED||!_loopObs)return;
@@ -1207,9 +1275,10 @@ function mountLoops(){
     let v=_loops[k];
     if(!v){
       v=document.createElement('video');
-      v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');
+      v.muted=true;v.loop=false;v.playsInline=true;v._next=Date.now()+Math.random()*2500;v.setAttribute('playsinline','');v.setAttribute('muted','');
       v.preload='none';v.dataset.src=`media/loops/${k}.mp4`;v.setAttribute('aria-hidden','true');
       v.addEventListener('loadeddata',()=>v.classList.add('ready'));
+      v.addEventListener('ended',()=>{v._next=Date.now()+4000+Math.random()*9000;try{v.currentTime=0}catch(e){}syncLoops();});   // the loop's last frame = first frame, so the rest is seamless
       v.addEventListener('error',()=>{v._dead=true;v.remove();});   // missing loop → the still stays
       _loops[k]=v;
     }
@@ -1245,7 +1314,7 @@ window.openFriend=(name)=>{
     ${note?`<div class="sh-note">${esc(note)}</div>`:''}
   </div>`;
   bd.addEventListener('click',e=>{if(e.target===bd)closeFriend();});
-  document.body.appendChild(bd);
+  document.body.appendChild(bd);sfx('rustle');
   document.documentElement.style.overflow='hidden';
   requestAnimationFrame(()=>requestAnimationFrame(()=>bd.classList.add('in')));
   const v=document.getElementById('shVid');
@@ -1304,6 +1373,7 @@ function render(){
       ${renderMemories()}
       <footer class="colo">
         <span>מחובר כ־<b>${esc(myName)}</b>. <button class="lnk" onclick="changeIdentity()">לא אתה?</button></span>
+        <button class="lnk" id="sndBtn" aria-pressed="${_snd}" onclick="toggleSound()">${sndLabel()}</button>
         <span class="sync"><span class="dot"></span><span id="syncTxt"></span></span>
       </footer>
     </div>`;
@@ -1317,6 +1387,7 @@ function render(){
   setSyncStatus(syncStatus);
   mountVideo();
   mountLoops();
+  mountReveals();
 }
 window.render=render;
 
@@ -1328,7 +1399,8 @@ function tick(){
   if(!t||t.mode!=='future'){if(lastMode!==t?.mode){lastMode=t?.mode;render()}return}
   lastMode='future';
   const el=document.getElementById('timerTxt');
-  if(el)el.textContent=timerStr(t);
+  const ts=timerStr(t);
+  if(el&&el.textContent!==ts){el.textContent=ts;if(!REDUCED){el.classList.remove('chg');void el.offsetWidth;el.classList.add('chg');}}
   const key=t.d>0?'d'+t.d:'h'+t.h;
   if(lastD!==null&&lastD!==key&&!document.querySelector('.cost-inp:focus,#dInp'))render();
   lastD=key;
