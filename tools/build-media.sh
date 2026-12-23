@@ -9,16 +9,16 @@ mkdir -p "$OUT/friends" "$OUT/loops" "$OUT/talk"
 
 # key | Hebrew folder | still file
 STILLS="gimi|גימי|דמות-ננו-בננה.png
-ilush|אילוש|דמות-v4.png
-yoad|יועד|דמות-ננו-בננה.png
+ilush|אילוש|דמות-v6.png
+yoad|יועד|דמות-v3.png
 atia|עטיה|דמות-v4.png
 hershtik|הרשטיק|דמות-ננו-בננה.png
 roza|רוזה|דמות-ננו-בננה.png
 mantzur|מנצור|דמות-v2.png
-pinto|פינטו|דמות-v1.png
+pinto|פינטו|דמות-v3.png
 gilad|גלעד|דמות-v1.png
 hanoch|חנוך|דמות-v1.png
-gershoni|גרשוני|דמות-v5-nano.png
+gershoni|גרשוני|דמות-v7.png
 saada|סעדה|דמות-v2.png"
 # Loops whose source no longer matches the current still (a new loop is on the way).
 SKIP_LOOPS=" "
