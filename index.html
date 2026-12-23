@@ -619,7 +619,7 @@ const FRIENDS = {
   'גלעד':{k:'gilad'}, 'חנוך':{k:'hanoch'}, 'גרשוני':{k:'gershoni'}, 'סעדה':{k:'saada'}
 };
 // idle loops that exist in media/loops (add a key here when a new loop is built)
-const LOOPS=new Set(['gimi','yoad','atia','hershtik','roza','pinto','gilad','hanoch','saada','gershoni','mantzur']);
+const LOOPS=new Set(['gimi','yoad','atia','hershtik','roza','pinto','gilad','hanoch','saada','gershoni','mantzur','ilush']);
 const stillOf=n=>FRIENDS[n]&&!FRIENDS[n].noArt?`media/friends/${FRIENDS[n].k}.webp`:null;
 
 /* ── STATE ── */
@@ -709,12 +709,12 @@ if(!DEMO)signInAnonymously(auth).catch(e=>{
 function loadIdentity(){try{myName=localStorage.getItem(IKEY)}catch(e){}}
 function saveIdentity(n){myName=n;try{localStorage.setItem(IKEY,n)}catch(e){}}
 window.changeIdentity=()=>{myName=null;try{localStorage.removeItem(IKEY)}catch(e){};render();window.scrollTo(0,0)};
-const RAV_VIDEO=null; // set to 'media/rav-slaps.mp4' once the clip is in media/
+const RAV_VIDEO='media/rav-slaps.mp4';
 window.showRav = function() {
   // Easter egg: the rabbi is not a member. Show him, then return to the picker.
   if(RAV_VIDEO){
     const bd=document.createElement('div');bd.className='sheet-bd rav-v';bd.id='sheet';
-    bd.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="הרב אבינועם"><button class="sh-close" onclick="closeFriend()" aria-label="סגור"><i class="ph ph-x"></i></button><div class="sh-media"><video id="shVid" src="${RAV_VIDEO}" poster="media/friends/rav.webp" playsinline preload="auto"></video></div><div class="sh-name">הרב אבינועם</div></div>`;
+    bd.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="הרב אבינועם"><button class="sh-close" onclick="closeFriend()" aria-label="סגור"><i class="ph ph-x"></i></button><div class="sh-media"><video id="shVid" src="${RAV_VIDEO}" poster="media/rav-slaps.jpg" playsinline preload="auto"></video></div><div class="sh-name">הרב אבינועם</div></div>`;
     bd.addEventListener('click',e=>{if(e.target===bd)closeFriend();});
     document.body.appendChild(bd);document.documentElement.style.overflow='hidden';sfx('rustle');
     requestAnimationFrame(()=>requestAnimationFrame(()=>bd.classList.add('in')));

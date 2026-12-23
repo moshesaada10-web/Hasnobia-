@@ -21,7 +21,7 @@ hanoch|חנוך|דמות-v1.png
 gershoni|גרשוני|דמות-v5-nano.png
 saada|סעדה|דמות-v2.png"
 # Loops whose source no longer matches the current still (a new loop is on the way).
-SKIP_LOOPS=" ilush "
+SKIP_LOOPS=" "
 
 while IFS='|' read -r k h f; do
   cwebp -quiet -q 78 -resize 600 0 "$SRC/דוגמאות/$h/$f" -o "$OUT/friends/$k.webp"
