@@ -12,7 +12,7 @@ STILLS="gimi|גימי|דמות-ננו-בננה.png
 ilush|אילוש|דמות-v6.png
 yoad|יועד|דמות-v3.png
 atia|עטיה|דמות-v4.png
-hershtik|הרשטיק|דמות-ננו-בננה.png
+hershtik|הרשטיק|דמות-v2.png
 roza|רוזה|דמות-ננו-בננה.png
 mantzur|מנצור|דמות-v2.png
 pinto|פינטו|דמות-v3.png
